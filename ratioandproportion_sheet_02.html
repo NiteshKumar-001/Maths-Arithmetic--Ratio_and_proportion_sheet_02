@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Special Batch - Ratio and Proportion Quiz (Sheet 2)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-header h1 {
+            color: #111827;
+            font-size: 28px;
+        }
+
+        /* Question Card Styling */
+        .question-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .exam-tag {
+            color: #d97706;
+            font-size: 14px;
+            font-weight: 700;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* 2x2 Grid for Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 15px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: #374151;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Correct and Wrong States */
+        .option-btn.correct {
+            background-color: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .option-btn.wrong {
+            background-color: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Submit Section Styling */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .final-score-container {
+            display: none;
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>Ratio and Proportion Sheet - 2 Quiz</h1>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="submit-section">
+        <button class="submit-btn" id="submit-btn" onclick="showFinalScore()">Submit Quiz</button>
+        <div class="final-score-container" id="final-score-container">
+            Your Final Score: <span id="final-score">0</span> / <span id="total-score">58</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data extracted from the provided text (English version only), Q1 to Q58
+    const quizData = [
+        { q: "1. In a school there were 1554 students and the ratio of the number of the boys and girls was 4: 3. After a few days, 30 girls joined the school but a few boys left; as a result the ratio of the boys and girls became 7: 6. The number of boys who left the school is:", exam: "", options: ["76", "74", "84", "86"], correct: 0 },
+        { q: "2. There are officer and Assistant in an office. If 14 Assistant went. On leave then every Assistant has two officers, after that 45 officers went on leave now every officer has 5 Assistants. Then find out how many Assistant were there initially.", exam: "", options: ["42", "36", "39", "40"], correct: 1 },
+        { q: "3. A bag contains old coins of different types in the ratio 12: 13: 11, whose values are 3, 4 and 5 respectively. If the total value of coins is 7572, then what is the total number of coins of value 3?", exam: "(RPF S.I. 19/12/2018 Morning)", options: ["48", "38", "56", "26"], correct: 0 },
+        { q: "4. A bag contains 50 paise, 25 paise and 10 paise coins in the ratio 9:5: 6 amounting to Rs. 317.5. Find the number of coins of 25 paise.", exam: "(RRB NTPC 03/04/2021 Morning)", options: ["300", "450", "250", "600"], correct: 2 },
+        { q: "5. A bag contains 1 rupee, 50 p, and 25p coins in the ratio 5: 6:7. If the total amount is Rs. 390. Find the no. of coins of each kind?", exam: "", options: ["240,270,290", "200,240,280", "200,220,280", "180,250,290"], correct: 1 },
+        { q: "6. The number of coins of 25 paise, 50 paise, Rs. 2 and Rs. 5 are in the ratio 5:4:3:1 respectively. If the total amount of coins is Rs. 285, then what will be the difference between the number of 25 paise and Rs. 5 coins?", exam: "", options: ["60", "30", "80", "40"], correct: 2 },
+        { q: "7. 615 coins consist of one rupee, 50 paise and 25 paise coins. Their values are in the ratio of 3:5:7, respectively. Find the number of 50 paise coins.", exam: "", options: ["150", "180", "160", "170"], correct: 0 },
+        { q: "8. A vending machine contains 1, 50 paise, and 25 paise coins. In one tray, the number of coins of these denominations is in the ratio 2:3:4, and their total value is 180. In another tray, the values of ₹1, 50 paise, and 25 paise coins are in the ratio 13:11:7, and the total number of coins in this tray is 378. How many 50-paise coins are there in total across both trays?", exam: "(SSC MTS 2025)", options: ["251", "250", "252", "253"], correct: 2 },
+        { q: "9. P pays Q a sum of 150 using coins of 2, 25 and 10. He uses a total of 50 coins. If the ratio of 2 and 5 coins used is 5: 2, then how many coins of ₹10 are used in the payment?", exam: "(SSC CHSL PRE 2024)", options: ["1", "4", "5", "2"], correct: 0 },
+        { q: "10. In a collection of rare coins, there is one gold coin for every four non-gold coins. If 20 more gold coins are added to the collection, the ratio of the number of gold coins to that of non-gold coins will be 2: 3. The total number of coins in the collection will now become ----", exam: "(SSC CGL 2024 Pre)", options: ["80", "60", "100", "48"], correct: 0 },
+        { q: "11. Aman has certain number of notes of denomination 20 and 10 which amount to 390. If the numbers of notes of each kind are interchanged, then the new amount is 90 less than before. Find the number of notes of 20 denomination.", exam: "(SSC CGL 2024 Pre)", options: ["16", "12", "15", "14"], correct: 0 },
+        { q: "12. A payment of 120 is made with 10, 5 and 2 coins. A total of 25 coins are used. Which of the following is the number of ₹10 coins used in the payment?", exam: "(SSC CGL 2024 Pre)", options: ["6", "4", "10", "8"], correct: 3 },
+        { q: "13. A man buys stamps of denominations Rs. 5 and Rs. 10 for Rs. 340. He buys 43 stamps in all. Find the difference of number of each denomination of stamp bought buy man?", exam: "", options: ["18", "8", "11", "7"], correct: 3 },
+        { q: "14. 600 are divided among Aman, Bhuj and Chopra such that 40 more than 2/5th of Aman's share, 20 more than 2/7th of Bhuj's share and Rs 10 more than 9/17th of Chopra's share, all are equal. What is Bhuj's share?", exam: "(DDS ASO 2023)", options: ["280", "300", "250", "290"], correct: 0 },
+        { q: "15. A dog takes 5 leaps for every 6 leaps of a hare, but 4 leaps of the dog are equal to 5 leaps of the hare. The ratio of the speed of dog and hare is?", exam: "", options: ["16:24", "24:16", "25:24", "24:25"], correct: 2 },
+        { q: "16. The ratio of per kg market price of rice to that of wheat flour is 7: 9 and the ratio of their quantities consumed by a family is 9: 11. Find the ratio of the family's expenditure on rice to that on wheat flour.", exam: "(SSC MTS 2024)", options: ["7:9", "7:11", "11:9", "9:11"], correct: 1 },
+        { q: "17. A teacher distributes some sweets among his four students in the ratio of 1/3:1/5:1/6:1/4. What is the minimum number of sweets that the teacher should have, so that no sweet needs to be broken into parts to be shared?", exam: "", options: ["77", "57", "76", "71"], correct: 1 },
+        { q: "18. The salaries of a father, mother and daughter are in the ratio 2: 3: 5. What will be the ratio of their salaries if there was an increase of 15%, 10% and 20%., respectively?", exam: "(SSC CGL 2023 PRE)", options: ["19:13:15", "23:33:60", "17:37:50", "17:18:25"], correct: 1 },
+        { q: "19. 360 toffees are distributed among Pushkal, Quadir and Rustam in the ratio 2: 3: 4. After distribution, Quadir gives 20% of his toffees to Pushkal and Rustam gives 25% of his toffees to Pushkal. What is the new ratio of toffees with Pushkal, Quadir and Rustam?", exam: "(SSC MTS 2024)", options: ["5:4:6", "7:3:5", "6:4:5", "3:5:7"], correct: 2 },
+        { q: "20. A, B and C divide an amount of ₹10,500 amongst themselves in the ratio 5:7:9, respectively. If each one gets 500 more, then what will be the ratio of the amounts with A, B and C?", exam: "", options: ["5:7:9", "3:4:5", "7:9:11", "5:6:7"], correct: 1 },
+        { q: "21. In a factory with 400 employees, the ratio of the number of male employees to that of female employees is 5: 3. There are 87.5% regular employees in the factory. If 92% of male employees are regular employees, then what is the percentage of regular female employees?", exam: "", options: ["80%", "78%", "87.5%", "85%"], correct: 0 },
+        { q: "22. The expenditure in a hostel is partly variable, and directly proportional to the number of students, rest being a fixed amount. If the expenditure were Rs. 8400 for 120 students and Rs. 10000 for 150 students, what would be the expenditure for 330 students?", exam: "", options: ["Rs. 22400", "Rs. 19600", "Rs. 18000", "Rs. 21500"], correct: 1 },
+        { q: "23. One part of a farm's electricity bill remains fixed and the other part changes depending on the number of new units of electricity consumed. When 480 units of electricity were consumed in a month, the bill was Rs. 1620. In the second month, the bill was Rs. 2250 when 690 units of electricity were consumed. If 500 units of electricity is consumed in the next month, what will be the bill for that month?", exam: "(RRB NTPC 2021)", options: ["1950", "1560", "1680", "1840"], correct: 2 },
+        { q: "24. A woman bought some amount of cheese she use half of it on Monday, half of the remaining of Tuesday and the process going on till Thursday. Find how much quantity she consumed in all from Monday to Thursday?", exam: "", options: ["93.75%", "87.25%", "82.75%", "75.25%"], correct: 0 },
+        { q: "25. If it takes 42 days for a pond to get filled with rain water. If the level of water doubled each day. Then how long would it take to fill 1/16 of pond?", exam: "", options: ["38 days", "39 days", "40 days", "8 days"], correct: 0 },
+        { q: "26. The owner of local jewellery store hired three watchmen to guard his diamonds, but a thief still got in and stole some diamonds. On the way out, the thief met each watchman, one at a time. To each, he gave half of the diamonds he had then, besides 2 more. He escaped with one diamond. How many did he steal originally?", exam: "", options: ["40", "36", "24", "32"], correct: 1 },
+        { q: "27. A gentleman decided to treat a few children in the following manner. He gives half of his total stock of toffees and one extra to the first child, and the then the half of the remaining stock along with one extra to the second and continues giving away in this fashion. His total stock exhausts after he takes care of 5 children. How many toffees were there in his stock initially?", exam: "", options: ["60", "64", "62", "59"], correct: 2 },
+        { q: "28. P, Q and R together have 180 candies among them. P gives Q and R each as many candies as they already have. After this, R gives Q half as many candies as Q already has, and R also gives P twice as many candies as P already has. Now each of them has the same number of candies with them. What is the ratio of the respective number of candies P and R had initially?", exam: "", options: ["2:1", "3:2", "1:2", "5:3"], correct: 3 },
+        { q: "29. A train starts from station P with 'n' number of passengers. At station Q, 20% of the passengers get down and 50 passengers get in. At station R, 40% of the passengers get down and 10 passengers get in. If a total of 520 passengers are left on the train, find the value of 'n'.", exam: "[SSC Selection Post (Phase-XII)]", options: ["1000", "855", "750", "975"], correct: 0 },
+        { q: "30. In a school, 5/12 of the number of students are girls and the rest are boys. 4/7 of the number of boys are below 14 years of age, and 2/5 of the number of girls are 14 years or above 14 years of age. If the number of students below 14 years of age is 1120, then the total number of students in the school is:", exam: "", options: ["1820", "1290", "1900", "1920"], correct: 3 },
+        { q: "31. Mr. Ankit is on tour to Siachen and he has Rs. 900 for his expenditure. If he exceeds his tour by 4 days, he must trim down his daily expenditure by Rs. 2.5. For how many days is Mr. Ankit is on tour?", exam: "", options: ["36", "30", "45", "25"], correct: 0 },
+        { q: "32. A certain number of balls were purchased for 840. 3 more balls could have been purchased for the same amount if each ball was cheaper by 5. Find the number of balls purchased.", exam: "", options: ["15", "28", "24", "21"], correct: 3 },
+        { q: "33. Sonam was given some money to take care of her travel during a 15-day sales drive she had to undertake. However, she had to increase her stay by another 9 days and as a result her average daily travel allowance went down by Rs 75. What was the amount that was sanctioned to her in the beginning?", exam: "(RRB NTPC 31/01/2021 Morning)", options: ["Rs. 2,700", "Rs. 3,000", "Rs. 2,750", "Rs. 2,850"], correct: 1 },
+        { q: "34. Let x, y, z be fractions such that x<y<z. If z is divided by x, the result is 5/2, which exceeds y by 7/4. If x+y+z=1 11/12 then the ratio of (z-x):(y-x) is:", exam: "", options: ["6:5", "9:5", "5:6", "5:9"], correct: 0 },
+        { q: "35. In a room, there are some boys and some benches. If 5 boys sit on each bench, then 2 boys will have no bench to sit on. If 6 boys sit on each bench, then 2 benches remain unoccupied. What is the sum of the number of benches and the number of boys?", exam: "", options: ["85", "83", "86", "84"], correct: 2 },
+        { q: "36. Students of a class are made to sit in rows of equal number of chairs. If number of students is increased by 2 in each row, then the number of rows decreases by 3. If number of students is increased by 4 in each row, then the number of rows decreases by 5. What is the number of students in the class?", exam: "", options: ["100", "105", "110", "120"], correct: 3 },
+        { q: "37. Each of Ravi and Kavita had some marbles. Kavita had 12 more marbles than Ravi had. If each of them had one more marble, then three times the number of marbles Kavita would then have had would have been equal to four times the number of marbles Ravi would then have had. How many marbles did Kavita actually have?", exam: "(SSC CGL 2024 Pre)", options: ["43", "47", "51", "48"], correct: 1 },
+        { q: "38. A and B each have a certain number of oranges. A says to B, \"If you give me 10 of your oranges, I will have twice the number of oranges left with you.\" B replies, \"If you give me 10 of your oranges, I will have the same number of oranges left with you.\" Find the number of oranges that A has.", exam: "(CHSL MAINS 2023)", options: ["65", "50", "55", "70"], correct: 3 },
+        { q: "39. Of the residents of a housing society, 13/18 own a car and among those who own a car, 48/65 have purchased a covered parking space. If 136 residents park their cars in the open, then how many total residents live in the society?", exam: "(RRB NTPC 2021)", options: ["900", "720", "630", "650"], correct: 1 },
+        { q: "40. In a class, the ratio of the number of boys to that of girls is 3:5. The number of students who passed to that of who failed is 7:3. Among boys, the number of those who passed to those who failed is in the ratio 2:1. Among girls, what is the ratio of the number of girls who passed to those who failed?", exam: "(IB ACIO 2023)", options: ["15:8", "9:4", "18:7", "12:5"], correct: 2 },
+        { q: "41. Rohan ordered 5 kg of premium coffee and a few extra kilograms of regular coffee. The price per kg of premium coffee was three times the price of regular coffee. When the order was delivered, it was discovered that the quantities of premium and regular coffee had been interchanged. This change increased his bill by 40%. Find the ratio of the original quantity of premium coffee to the original quantity of regular coffee.", exam: "(SSC CGL 2025 PRE)", options: ["2:1", "1:3", "1:2", "3:1"], correct: 2 },
+        { q: "42. When 5 children from class A join class B, the number of children in both classes is the same. If 25 children from B, join A, then the number of children in A becomes double the number of children in B. The ratio of the number of children in A to those in B is:", exam: "", options: ["9:8", "19:17", "18:17", "19:18"], correct: 1 },
+        { q: "43. Raju and Lalitha originally had marbles in the ratio 4: 9. Then, Lalitha gave some of her marbles to Raju. As a result, the ratio of the number of marbles with Raju to that with Lalitha became 5: 6. What fraction of her original number of marbles was given by Lalitha to Raju?", exam: "", options: ["1/4", "7/33", "1/5", "6/19"], correct: 1 },
+        { q: "44. Raju has 11,000 and starts saving 5,000 each week towards buying a new laptop. At the same time, Ramesh has 60,000 and begins spending 2,000 per week on supplies for his art class. Will there be a week when they have the same amount of money?", exam: "(SSC CHSL 2024)", options: ["Yes, after 7 weeks", "Yes after 6 weeks", "No, they will never Have the same amount", "Yes. After 5 weeks"], correct: 0 },
+        { q: "45. Kamal and her sister together have 2,100. On taking Rs 300 from her sister, Kamal will have the same amount as what her sister had earlier. Find the ratio of the initial amounts that Kamal and her sister had.", exam: "", options: ["3:4", "1:1", "4:3", "5:9"], correct: 0 },
+        { q: "46. A boy and a girl playing with the pencil. The girl breaks the pencil in two parts and the boy observe that the ratio of length of these two parts is same as the ratio of length of pencil to the larger part. Find the ratio in which the girl breaks the pencil.", exam: "", options: ["√5-1:2", "2:√5+1", "√5+1:2", "2:√5-1"], correct: 2 },
+        { q: "47. A man can type 20 lines in 10 minutes but he leaves 8% margin on each line. In how much time he will type 23 pages with 40 lines on each page on which he leaves 25% more margins than before?", exam: "", options: ["7hr 30min", "7hr20min", "8hr40min", "7hr15min"], correct: 0 },
+        { q: "48. An engine can move at the speed of 20/3 m/s without any wagon attached. Reduction in the speed of the train is directly proportional to the square root of the number of wagons attached to the engine. When there are only 4 wagons attached its speed is (50/9)m/s. The greatest number of wagons with which the engine can move is?", exam: "", options: ["144", "143", "12", "63"], correct: 1 },
+        { q: "49. Two candles with same length light up at same time Ist candle end in 8 hour and 2nd end in 6hr. rate of burning is different for both candles, after start of burning after how much time ratio of their length will be 3:1.", exam: "", options: ["4hr40min", "5hr40min", "5hr20min", "5hr"], correct: 2 },
+        { q: "50. A, B and C are three positive number such that the average of three-fifth of A and 30% of B is 13.5, and the average of 3/8 times of B and 25% of C is 15. If A is equal to 5/12 times of C, then the sum of all three numbers A, B and C is:", exam: "", options: ["125", "135", "145", "120"], correct: 0 },
+        { q: "51. The price of each article of types P, Q, and R is 280, 185, and 105, respectively. Yogesh buys articles of each type in the ratio 4:2:5 and spends a total of 28,060. How many articles of type Q did he purchase?", exam: "(RRB GROUP-D 2025)", options: ["12", "4", "8", "6"], correct: 2 },
+        { q: "52. 23700 is divided among 5 men, 4 women and 6 boys such that the share of a man, a woman and a boy are in the ratio 7:5:4. The share of each woman is:", exam: "(ICAR Technician 2023)", options: ["1500", "1400", "1600", "2000"], correct: 0 },
+        { q: "53. The total number of men, women and children working in a factory is 40. They earn Rs 1343 in a day. If the total wages of men to that of women to that of children is in the ratio of 35: 26: 18 and if the wages of a man, a woman and a child are in the ratio of 7:13: 6, then how much does a child earn in a day?", exam: "", options: ["Rs 22.40", "Rs 37.50", "Rs 23.50", "Rs 18.50"], correct: 2 },
+        { q: "54. Vikas gave 3 examinations. The respective ratio of marks scored by him in the 3 examinations is 3:5:6. The respective ratio of maximum marks of the 3 examination is 5:7: 8. If he scored 50 percent marks in total, then in how many examination has he scored marks more than 50 percent?", exam: "", options: ["1", "2", "3", "None"], correct: 1 },
+        { q: "55. In a certain office 1/3 of the employees are women 1/2 of the women are married and 1/3 of the married women have children. If 3/4 of the man are married and 2/3 of the married men have children. What part of employee's are without children?", exam: "", options: ["11/18", "53/72", "23/18", "53/49"], correct: 0 },
+        { q: "56. In a party hall, there are people in blue and red dresses. The ratio of number of men in blue to the number of women in red is 3: 7. The ratio of men in red to the number of women in blue is 2: 1. If the ratio of number of people in blue to the number of people in red is 35: 76, then what is the ratio of number of men to the number of women?", exam: "", options: ["62:57", "52:59", "47:51", "40:43"], correct: 1 },
+        { q: "57. A fruit seller has a total of 187 fruits consisting of apples, mangoes and oranges. The number of apples and mangoes are in the ratio 5:2. After she sells 75 apples, 26 mangoes and half of the oranges, the ratio of number of unsold apples to number of unsold oranges becomes 3:2. The total number of unsold fruits is?", exam: "(CAT 2024)", options: ["66", "76", "56", "None"], correct: 0 },
+        { q: "58. 10,415 is divided among P, Q, and R in such a way that if 62, 17, and 79 are deducted from their respective shares, they have money in the ratio 15:10:14. Find the difference between the original shares of Q and R.", exam: "(RRB GROUP-D 2025)", options: ["₹1,152", "₹1,202", "₹1,114", "₹902"], correct: 2 }
+    ];
+
+    let currentScore = 0;
+    const totalQuestions = quizData.length;
+    const labels = ["A. ", "B. ", "C. ", "D. "];
+
+    const quizListElement = document.getElementById("quiz-list");
+    document.getElementById("total-score").innerText = totalQuestions;
+
+    // Render all questions to the DOM
+    quizData.forEach((data, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const questionText = document.createElement("h3");
+        questionText.className = "question-text";
+        
+        // Append exam tag if it exists
+        if (data.exam) {
+            questionText.innerHTML = `${data.q} <span class="exam-tag">${data.exam}</span>`;
+        } else {
+            questionText.innerText = data.q;
+        }
+        
+        card.appendChild(questionText);
+
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "options-grid";
+
+        const feedbackBox = document.createElement("div");
+        feedbackBox.className = "feedback-box";
+
+        data.options.forEach((optionText, oIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerText = labels[oIndex] + optionText;
+
+            btn.onclick = () => handleAnswer(btn, oIndex, data.correct, optionsGrid, feedbackBox, data);
+            
+            optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+        card.appendChild(feedbackBox);
+        quizListElement.appendChild(card);
+    });
+
+    // Function to handle answer selection
+    function handleAnswer(selectedBtn, selectedIndex, correctIndex, optionsGrid, feedbackBox, data) {
+        const allButtons = optionsGrid.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            selectedBtn.classList.add("correct");
+            currentScore++;
+            feedbackBox.innerText = `Correct!`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[correctIndex].classList.add("correct");
+            feedbackBox.innerText = `Incorrect. The correct answer is ${labels[correctIndex]} ${data.options[correctIndex]}`;
+            feedbackBox.style.color = "#991b1b";
+            feedbackBox.style.backgroundColor = "#fee2e2";
+        }
+
+        feedbackBox.style.display = "block";
+    }
+
+    // Function to show the final score when Submit is clicked
+    function showFinalScore() {
+        document.getElementById("submit-btn").style.display = "none";
+        document.getElementById("final-score").innerText = currentScore;
+        document.getElementById("final-score-container").style.display = "block";
+        
+        // Scroll down smoothly to show the final score
+        document.getElementById("final-score-container").scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
